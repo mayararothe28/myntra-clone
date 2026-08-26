@@ -1,0 +1,65 @@
+.address-page {
+  min-height: calc(100vh - 70px);
+  background: #f5f5f6;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 50px 20px;
+}
+
+.address-box {
+  width: 500px;
+  background: white;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.address-box h2 {
+  color: #282c3f;
+  margin-bottom: 25px;
+}
+
+.address-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.address-box input,
+.address-box textarea {
+  width: 100%;
+  padding: 14px;
+
+  border: 1px solid #d4d5d9;
+  outline: none;
+
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.address-box textarea {
+  height: 90px;
+  resize: none;
+}
+
+.address-box input:focus,
+.address-box textarea:focus {
+  border-color: #ff3f6c;
+}
+
+.address-box button {
+  height: 48px;
+
+  border: none;
+  background: #ff3f6c;
+  color: white;
+
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.address-box button:hover {
+  background: #e7335f;
+}
