@@ -7,7 +7,7 @@ import Footer from "../Components/Footer";
 import Loader from "../Components/Loader";
 import { useDispatch } from "react-redux";
 
-import { addToCart, addToWishlist } from "../Redux/CartSlice";
+import { addToCart, addToWishlist } from "../REDUX/CartSlice";
 
 import "./Home.css";
 
