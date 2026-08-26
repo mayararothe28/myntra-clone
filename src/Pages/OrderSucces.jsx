@@ -4,7 +4,7 @@ import Footer from "../Components/Footer";
 
 import Navbar from "../Components/Navbar";
 
-import { clearCart } from "../Redux/CartSlice";
+import { clearCart } from "../REDUX/CartSlice";
 
 import "./OrderSuccess.css";
 
