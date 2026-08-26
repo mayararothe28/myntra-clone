@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import Footer from "../Components/Footer";
 
-import { removeFromWishlist, addToCart } from "../Redux/CartSlice";
+import { removeFromWishlist, addToCart } from "../REDUX/CartSlice";
 
 import Navbar from "../Components/Navbar";
 
