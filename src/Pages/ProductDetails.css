@@ -9,7 +9,7 @@
 }
 
 
-/* ================= IMAGES ================= */
+
 
 .product-images {
   width: 100%;
@@ -19,7 +19,7 @@
 }
 
 
-/* THUMBNAILS */
+
 
 .thumbnail-list {
   width: 75px;
@@ -31,8 +31,8 @@
 }
 
 .thumbnail-image {
-  width: 75px !important;
-  height: 90px !important;
+  width: 75px ;
+  height: 90px;
 
   object-fit: cover;
 
@@ -64,7 +64,7 @@
 }
 
 
-/* ================= DETAILS ================= */
+
 
 .product-details {
   padding: 10px 20px;
@@ -107,7 +107,7 @@
 }
 
 
-/* ================= PRICE ================= */
+
 
 .price {
   display: flex;
@@ -133,7 +133,6 @@
 }
 
 
-/* ================= SIZE ================= */
 
 .size-section {
   margin-top: 35px;
@@ -179,7 +178,6 @@
 }
 
 
-/* ================= BUTTONS ================= */
 
 .details-buttons {
   display: flex;
@@ -234,7 +232,6 @@
 }
 
 
-/* ================= DESCRIPTION ================= */
 
 .description {
   margin-top: 40px;
@@ -262,7 +259,6 @@
 }
 
 
-/* ================= DELIVERY ================= */
 
 .delivery-info {
   margin-top: 30px;
@@ -293,7 +289,6 @@
 }
 
 
-/* ================= ERROR ================= */
 
 .product-error {
   min-height: 60vh;
@@ -312,7 +307,6 @@
 }
 
 
-/* ================= TABLET ================= */
 
 @media (max-width: 900px) {
 
@@ -335,7 +329,6 @@
 }
 
 
-/* ================= MOBILE ================= */
 
 @media (max-width: 600px) {
 
@@ -354,8 +347,8 @@
   }
 
   .thumbnail-image {
-    width: 55px !important;
-    height: 70px !important;
+    width: 55px ;
+    height: 70px ;
   }
 
   .main-product-image img {

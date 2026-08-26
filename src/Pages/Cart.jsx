@@ -1,370 +1,183 @@
-
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Footer from "../Components/Footer";
 
 import Navbar from "../Components/Navbar";
 
 import {
   increaseQuantity,
   decreaseQuantity,
-  removeFromCart
+  removeFromCart,
 } from "../Redux/CartSlice";
 
 import "./Cart.css";
 
-
 function Cart() {
-
-  const cart = useSelector(
-    (state) => state.shopping.cart
-  );
+  const cart = useSelector((state) => state.shopping.cart);
 
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
 
+  const totalItems = cart.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
 
-  // =========================
-  // TOTAL ITEMS
-  // =========================
+  const totalAmount = cart.reduce((total, item) => {
+    const price = Math.round(item.price * 83);
 
-  const totalItems = cart.reduce(
-    (total, item) => {
-
-      return total + item.quantity;
-
-    },
-    0
-  );
-
-
-  // =========================
-  // TOTAL AMOUNT
-  // =========================
-
-  const totalAmount = cart.reduce(
-    (total, item) => {
-
-      const price = Math.round(item.price * 83);
-
-      return total + price * item.quantity;
-
-    },
-    0
-  );
-
-
-  // =========================
-  // EMPTY CART
-  // =========================
+    return total + price * item.quantity;
+  }, 0);
 
   if (cart.length === 0) {
-
     return (
       <>
         <Navbar />
 
         <main className="cart-page">
-
           <div className="empty-cart">
+            <div className="empty-cart-icon">🛍️</div>
 
-            <div className="empty-cart-icon">
-              🛍️
-            </div>
+            <h2>Your Bag is Empty</h2>
 
-            <h2>
-              Your Bag is Empty
-            </h2>
+            <p>Add some products to your bag and shop now.</p>
 
-            <p>
-              Add some products to your bag and shop now.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => navigate("/products")}
-            >
+            <button type="button" onClick={() => navigate("/products")}>
               CONTINUE SHOPPING
             </button>
-
           </div>
-
         </main>
       </>
     );
-
   }
-
-
-  // =========================
-  // CART PAGE
-  // =========================
 
   return (
     <>
       <Navbar />
 
       <main className="cart-page">
-
-        <h1>
-          SHOPPING BAG
-        </h1>
-
+        <h1>SHOPPING BAG</h1>
 
         <div className="cart-layout">
-
-
-          {/* =========================
-              LEFT SIDE
-          ========================= */}
-
           <div className="cart-items">
-
-
             {cart.map((item) => {
-
-              const price =
-                Math.round(item.price * 83);
-
+              const price = Math.round(item.price * 83);
 
               return (
-
                 <div
                   className="cart-item"
                   key={item.id + "-" + item.selectedSize}
                 >
-
-
-                  {/* PRODUCT IMAGE */}
-
-                  <img
-                    src={item.thumbnail}
-                    alt={item.title}
-                  />
-
-
-                  {/* PRODUCT DETAILS */}
+                  <img src={item.thumbnail} alt={item.title} />
 
                   <div className="cart-item-details">
+                    <h3>{item.title}</h3>
 
-
-                    <h3>
-                      {item.title}
-                    </h3>
-
-
-                    <p>
-                      {item.brand || "Fashion Brand"}
-                    </p>
-
-
-                    {/* SIZE */}
+                    <p>{item.brand || "Fashion Brand"}</p>
 
                     <div className="cart-size">
-
                       Size:
-
-                      <strong>
-                        {item.selectedSize || "M"}
-                      </strong>
-
+                      <strong>{item.selectedSize || "M"}</strong>
                     </div>
 
-
-                    {/* PRICE */}
-
-                    <strong className="cart-price">
-                      ₹{price}
-                    </strong>
-
-
-                    {/* =========================
-                        QUANTITY
-                    ========================= */}
+                    <strong className="cart-price">₹{price}</strong>
 
                     <div className="quantity-box">
-
-
-                      {/* MINUS */}
-
                       <button
                         type="button"
                         onClick={() => {
-
                           dispatch(
                             decreaseQuantity({
                               id: item.id,
-                              selectedSize: item.selectedSize
-                            })
+                              selectedSize: item.selectedSize,
+                            }),
                           );
-
                         }}
                       >
                         −
                       </button>
 
-
                       {/* NUMBER */}
 
-                      <span>
-                        {item.quantity}
-                      </span>
-
-
-                      {/* PLUS */}
+                      <span>{item.quantity}</span>
 
                       <button
                         type="button"
                         onClick={() => {
-
                           dispatch(
                             increaseQuantity({
                               id: item.id,
-                              selectedSize: item.selectedSize
-                            })
+                              selectedSize: item.selectedSize,
+                            }),
                           );
-
                         }}
                       >
                         +
                       </button>
-
-
                     </div>
-
-
-                    {/* =========================
-                        REMOVE
-                    ========================= */}
 
                     <button
                       type="button"
                       className="remove-button"
                       onClick={() => {
-
                         dispatch(
                           removeFromCart({
                             id: item.id,
-                            selectedSize: item.selectedSize
-                          })
+                            selectedSize: item.selectedSize,
+                          }),
                         );
-
                       }}
                     >
                       REMOVE
                     </button>
-
-
                   </div>
-
                 </div>
-
               );
-
             })}
-
-
           </div>
 
-
-          {/* =========================
-              RIGHT SIDE
-          ========================= */}
-
           <div className="cart-summary">
-
-
-            <h2>
-              PRICE DETAILS
-            </h2>
-
-
-            {/* TOTAL ITEMS */}
+            <h2>PRICE DETAILS</h2>
 
             <div className="summary-row">
+              <span>Total Items</span>
 
-              <span>
-                Total Items
-              </span>
-
-              <span>
-                {totalItems}
-              </span>
-
+              <span>{totalItems}</span>
             </div>
-
-
-            {/* TOTAL MRP */}
 
             <div className="summary-row">
+              <span>Total MRP</span>
 
-              <span>
-                Total MRP
-              </span>
-
-              <span>
-                ₹{totalAmount}
-              </span>
-
+              <span>₹{totalAmount}</span>
             </div>
-
-
-            {/* DISCOUNT */}
 
             <div className="summary-row">
+              <span>Discount</span>
 
-              <span>
-                Discount
-              </span>
-
-              <span className="discount-text">
-                ₹0
-              </span>
-
+              <span className="discount-text">₹0</span>
             </div>
-
 
             <hr />
 
-
-            {/* FINAL TOTAL */}
-
             <div className="summary-total">
+              <span>Total Amount</span>
 
-              <span>
-                Total Amount
-              </span>
-
-              <strong>
-                ₹{totalAmount}
-              </strong>
-
+              <strong>₹{totalAmount}</strong>
             </div>
 
-
-            {/* PLACE ORDER */}
-
-            <button 
-  type="button" 
-  className="place-order-button" 
-  onClick={() => navigate("/address")}
->
-  PLACE ORDER
-</button>
-
-
+            <button
+              type="button"
+              className="place-order-button"
+              onClick={() => navigate("/address")}
+            >
+              PLACE ORDER
+            </button>
           </div>
-
-
         </div>
-
       </main>
-
+      <Footer />
     </>
   );
-
 }
 
-
 export default Cart;
-

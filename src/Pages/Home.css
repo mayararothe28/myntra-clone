@@ -5,7 +5,7 @@
 }
 
 
-/* ================= HERO ================= */
+
 
 .hero {
   min-height: 500px;
@@ -68,7 +68,7 @@
 }
 
 
-/* ================= CATEGORY ================= */
+
 
 .home-section {
   padding: 60px 7%;
@@ -144,7 +144,6 @@
 }
 
 
-/* ================= OFFER ================= */
 
 .offer-section {
   margin: 20px 7% 60px;
@@ -173,7 +172,7 @@
 }
 
 
-/* ================= TABLET ================= */
+
 
 @media (max-width: 900px) {
 
@@ -188,7 +187,7 @@
 }
 
 
-/* ================= MOBILE ================= */
+
 
 @media (max-width: 500px) {
 
@@ -226,7 +225,7 @@
 
 }
 
- /* ================= TRENDING PRODUCTS ================= */
+ 
 
 .trending-section {
   padding: 60px 7%;
@@ -296,7 +295,6 @@
 }
 
 
-/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -307,7 +305,7 @@
 }
 
 
-/* MOBILE */
+
 
 @media (max-width: 500px) {
 
@@ -356,7 +354,6 @@
 }
 
 
-/* MOBILE */
 
 @media (max-width: 500px) {
 

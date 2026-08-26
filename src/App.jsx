@@ -1,8 +1,4 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
@@ -16,103 +12,87 @@ import OrderSummary from "./Pages/OrderSummary";
 import OrderSuccess from "./Pages/OrderSucces";
 import ProtectedRoute from "./Components/ProtectedRoute";
 
-
 function App() {
-
   return (
-
     <BrowserRouter>
-
       <Routes>
+        <Route path="/" Component={Login} />
+
+        <Route path="/login" Component={Login} />
+
+        <Route path="/register" Component={Register} />
 
         <Route
-          path="/"
-          Component={Login}
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
         />
 
         <Route
-          path="/login"
-          Component={Login}
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <Products />
+            </ProtectedRoute>
+          }
         />
 
         <Route
-          path="/register"
-          Component={Register}
+          path="/product/:id"
+          element={
+            <ProtectedRoute>
+              <ProductDetails />
+            </ProtectedRoute>
+          }
         />
 
-       <Route
-  path="/home"
-  element={
-    <ProtectedRoute>
-      <Home />
-    </ProtectedRoute>
-  }
-/>
-
-       <Route
-  path="/products"
-  element={
-    <ProtectedRoute>
-      <Products />
-    </ProtectedRoute>
-  }
-/>
-
-       <Route
-  path="/product/:id"
-  element={
-    <ProtectedRoute>
-      <ProductDetails />
-    </ProtectedRoute>
-  }
-/>
-
-       <Route
-  path="/wishlist"
-  element={
-    <ProtectedRoute>
-      <Wishlist />
-    </ProtectedRoute>
-  }
-/>
         <Route
-  path="/cart"
-  element={
-    <ProtectedRoute>
-      <Cart />
-    </ProtectedRoute>
-  }
-/>
+          path="/wishlist"
+          element={
+            <ProtectedRoute>
+              <Wishlist />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute>
+              <Cart />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
-  path="/address"
-  element={
-    <ProtectedRoute>
-      <Address />
-    </ProtectedRoute>
-  }
-/>
+          path="/address"
+          element={
+            <ProtectedRoute>
+              <Address />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/order-summary"
-  element={
-    <ProtectedRoute>
-      <OrderSummary />
-    </ProtectedRoute>
-  }
-/>
+        <Route
+          path="/order-summary"
+          element={
+            <ProtectedRoute>
+              <OrderSummary />
+            </ProtectedRoute>
+          }
+        />
 
-<Route
-  path="/order-success"
-  element={
-    <ProtectedRoute>
-      <OrderSuccess />
-    </ProtectedRoute>
-  }
-/>
-
+        <Route
+          path="/order-success"
+          element={
+            <ProtectedRoute>
+              <OrderSuccess />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
-
     </BrowserRouter>
   );
 }

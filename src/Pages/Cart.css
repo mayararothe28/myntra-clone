@@ -11,7 +11,7 @@
 }
 
 
-/* LAYOUT */
+
 
 .cart-layout {
   display: grid;
@@ -20,7 +20,7 @@
 }
 
 
-/* CART ITEM */
+
 
 .cart-item {
   display: flex;
@@ -43,7 +43,7 @@
 }
 
 
-/* DETAILS */
+
 
 .cart-item-details {
   flex: 1;
@@ -86,7 +86,7 @@
 }
 
 
-/* QUANTITY */
+
 
 .quantity-box {
   display: flex;
@@ -125,7 +125,7 @@
 }
 
 
-/* REMOVE */
+
 
 .remove-button {
   border: none;
@@ -146,7 +146,7 @@
 }
 
 
-/* SUMMARY */
+
 
 .cart-summary {
   background: white;
@@ -167,7 +167,7 @@
 }
 
 
-/* SUMMARY ROW */
+
 
 .summary-row {
   display: flex;
@@ -186,7 +186,7 @@
 }
 
 
-/* TOTAL */
+
 
 .cart-summary hr {
   border: none;
@@ -213,7 +213,7 @@
 }
 
 
-/* PLACE ORDER */
+
 
 .place-order-button {
   width: 100%;
@@ -238,7 +238,7 @@
 }
 
 
-/* EMPTY CART */
+
 
 .empty-cart {
   background: white;
@@ -283,7 +283,7 @@
 }
 
 
-/* TABLET */
+
 
 @media (max-width: 900px) {
 
@@ -298,7 +298,7 @@
 }
 
 
-/* MOBILE */
+
 
 @media (max-width: 600px) {
 

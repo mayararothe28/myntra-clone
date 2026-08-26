@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Footer from "../Components/Footer";
 
 import Navbar from "../Components/Navbar";
 
 import "./Address.css";
 
 function Address() {
-
   const navigate = useNavigate();
 
   const [address, setAddress] = useState({
@@ -19,51 +19,41 @@ function Address() {
   });
 
   const handleChange = (e) => {
-
     const { name, value } = e.target;
 
     setAddress({
       ...address,
       [name]: value,
     });
-
   };
 
-
   const handleContinue = (e) => {
+    e.preventDefault();
 
-  e.preventDefault();
+    if (
+      !address.name ||
+      !address.mobile ||
+      !address.pincode ||
+      !address.city ||
+      !address.state ||
+      !address.house
+    ) {
+      alert("Please fill all details");
+      return;
+    }
 
-  if (
-    !address.name ||
-    !address.mobile ||
-    !address.pincode ||
-    !address.city ||
-    !address.state ||
-    !address.house
-  ) {
-    alert("Please fill all details");
-    return;
-  }
-
-  navigate("/order-summary");
-};
-
+    navigate("/order-summary");
+  };
 
   return (
     <>
       <Navbar />
 
       <main className="address-page">
-
         <div className="address-box">
-
-          <h2>
-            Add Delivery Address
-          </h2>
+          <h2>Add Delivery Address</h2>
 
           <form onSubmit={handleContinue}>
-
             <input
               type="text"
               name="name"
@@ -111,15 +101,11 @@ function Address() {
               onChange={handleChange}
             />
 
-            <button type="submit">
-              CONTINUE
-            </button>
-
+            <button type="submit">CONTINUE</button>
           </form>
-
         </div>
-
       </main>
+      <Footer />
     </>
   );
 }

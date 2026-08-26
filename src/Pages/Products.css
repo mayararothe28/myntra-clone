@@ -5,7 +5,7 @@
 }
 
 
-/* TOP */
+
 
 .products-top {
   display: flex;
@@ -15,7 +15,6 @@
 }
 
 
-/* HEADING */
 
 .products-heading h1 {
   color: #282c3f;
@@ -29,7 +28,7 @@
 }
 
 
-/* SORT */
+
 
 .products-top select {
   width: 210px;
@@ -47,7 +46,7 @@
 }
 
 
-/* PRODUCTS GRID */
+
 
 .products-grid {
   display: grid;
@@ -56,7 +55,7 @@
 }
 
 
-/* PRODUCT CARD */
+
 
 .product-card {
   background: white;
@@ -71,8 +70,6 @@
 }
 
 
-/* IMAGE */
-
 .product-image-link {
   display: block;
 }
@@ -85,7 +82,7 @@
 }
 
 
-/* INFO */
+
 
 .product-info {
   padding: 15px;
@@ -114,7 +111,7 @@
 }
 
 
-/* BUTTONS */
+
 
 .product-buttons {
   display: flex;
@@ -150,8 +147,6 @@
 }
 
 
-/* NO PRODUCTS */
-
 .no-products {
   text-align: center;
   padding: 100px 20px;
@@ -179,7 +174,7 @@
 }
 
 
-/* TABLET */
+
 
 @media (max-width: 1000px) {
 
@@ -190,7 +185,7 @@
 }
 
 
-/* MOBILE */
+
 
 @media (max-width: 700px) {
 
