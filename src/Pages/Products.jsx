@@ -6,7 +6,7 @@ import Footer from "../Components/Footer";
 import Navbar from "../Components/Navbar";
 import Loader from "../Components/Loader";
 
-import { addToCart, addToWishlist } from "../Redux/CartSlice";
+import { addToCart, addToWishlist } from "../REDUX/CartSlice";
 
 import { getProducts } from "../Services/Api";
 

@@ -8,7 +8,7 @@ import {
   increaseQuantity,
   decreaseQuantity,
   removeFromCart,
-} from "../Redux/CartSlice";
+} from "../REDUX/CartSlice";
 
 import "./Cart.css";
 
