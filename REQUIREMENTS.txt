@@ -1,0 +1,83 @@
+MYNTRA CLONE 
+
+1. SOFTWARE REQUIREMENTS
+
+
+- npm
+- Visual Studio Code
+- Git
+- GitHub
+- Modern Web Browser
+
+
+2. TECHNOLOGIES USED
+
+- HTML5
+- CSS3
+- JavaScript
+- React.js
+- React Router DOM
+- Redux Toolkit
+- React Redux
+- Vite
+- REST API
+
+
+
+3. NPM PACKAGES
+
+- react
+- react-dom
+- react-router-dom
+- @reduxjs/toolkit
+- react-redux
+- bootstrap
+
+
+4. PROJECT FEATURES
+
+- Login
+- Registration
+- Home Page
+- Product Listing
+- Product Details
+- Product Search
+- Size Selection
+- Add to Cart
+- Increase Quantity
+- Decrease Quantity
+- Remove from Cart
+- Wishlist
+- Add to Wishlist
+- Remove from Wishlist
+- Order Success Page
+- Responsive Design
+
+
+5. INSTALLATION
+
+Step 1:
+npm install
+
+Step 2:
+npm run dev
+
+
+6. PRODUCTION BUILD
+
+npm run build
+
+
+7. API
+
+Product data is fetched using REST API.
+
+
+8. STATE MANAGEMENT
+
+Redux Toolkit is used to manage:
+
+- Cart
+- Wishlist
+- Product Quantity
+- Selected Product Data
